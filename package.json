@@ -1,7 +1,7 @@
 {
   "name": "@noambz/app-utils",
-  "version": "1.1.0",
-  "description": "Shared utilities: logger, fetchWithRetry, timezone helpers, sleep, rate limiter",
+  "version": "1.2.0",
+  "description": "Shared utilities: logger, fetchWithRetry, timezone helpers, sleep, rate limiter, health checks, SQLite, KV store, env validation",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "exports": {
