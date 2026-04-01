@@ -4,7 +4,8 @@ export type { CreateLoggerOptions } from "./logger";
 export { fetchWithRetry } from "./fetch-retry";
 export type { FetchRetryOptions } from "./fetch-retry";
 
-export { formatDate, todayISO, timeHHMM, getZonedDateAndHour } from "./dates";
+export { formatDate, todayISO, timeHHMM, getZonedDateAndHour, createDateHelpers } from "./dates";
+export type { DateHelpers } from "./dates";
 
 export { sleep } from "./sleep";
 

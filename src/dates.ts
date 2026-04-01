@@ -63,3 +63,33 @@ export function getZonedDateAndHour(
   const hour = parseInt(get("hour"), 10);
   return { dateKey: `${y}-${m}-${d}`, hour: Number.isNaN(hour) ? 0 : hour };
 }
+
+export interface DateHelpers {
+  now(): string;
+  format(date: Date): string;
+  todayISO(): string;
+  timeHHMM(): string;
+  getZonedDateAndHour(when?: Date): { dateKey: string; hour: number };
+}
+
+/**
+ * Create timezone+locale-bound date helpers so each app doesn't need
+ * to pass tz/locale on every call.
+ *
+ * @example
+ * const il = createDateHelpers({ tz: "Asia/Jerusalem", locale: "he-IL" });
+ * il.now() // "30.3.2026, 14:05:30"
+ */
+export function createDateHelpers(defaults: {
+  tz: string;
+  locale?: string;
+}): DateHelpers {
+  const { tz, locale = "en-GB" } = defaults;
+  return {
+    now: () => formatDate(tz, locale),
+    format: (date: Date) => formatDate(tz, locale, date),
+    todayISO: () => todayISO(tz),
+    timeHHMM: () => timeHHMM(tz),
+    getZonedDateAndHour: (when?: Date) => getZonedDateAndHour(tz, when),
+  };
+}
